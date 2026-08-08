@@ -1,0 +1,214 @@
+@model TimeTrackerCloud.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<!-- Summary Cards -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px;">
+    <div class="glass-card summary-card">
+        <div class="summary-icon" style="background: linear-gradient(135deg, var(--primary), var(--info));">
+            <i class="fa-solid fa-shapes"></i>
+        </div>
+        <div class="summary-info">
+            <h3>@Model.TotalApps</h3>
+            <p>التطبيقات المسجلة</p>
+        </div>
+    </div>
+    
+    <div class="glass-card summary-card">
+        <div class="summary-icon" style="background: linear-gradient(135deg, var(--success), #34d399);">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="summary-info">
+            <h3>@Model.ProductiveCategories</h3>
+            <p>الفئات الإنتاجية</p>
+        </div>
+    </div>
+    
+    <div class="glass-card summary-card">
+        <div class="summary-icon" style="background: linear-gradient(135deg, var(--warning), #fbbf24);">
+            <i class="fa-solid fa-stopwatch"></i>
+        </div>
+        <div class="summary-info">
+            <h3>@Model.TotalSessions</h3>
+            <p>إجمالي الجلسات</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 24px;">
+    <!-- Productivity Pie Chart -->
+    <div class="glass-card">
+        <h4 style="margin-bottom: 16px;"><i class="fa-solid fa-chart-pie me-2"></i> توزع الإنتاجية</h4>
+        <div style="height: 300px; display: flex; justify-content: center;">
+            <canvas id="productivityChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Apps Bar Chart -->
+    <div class="glass-card">
+        <h4 style="margin-bottom: 16px;"><i class="fa-solid fa-chart-bar me-2"></i> أكثر التطبيقات استخداماً</h4>
+        <div style="height: 300px;">
+            <canvas id="topAppsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Sessions Table -->
+<div class="glass-card">
+    <h4 style="margin-bottom: 24px;"><i class="fa-solid fa-history me-2"></i> أحدث الجلسات المسجلة</h4>
+    
+    <div style="overflow-x: auto;">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>التطبيق</th>
+                    <th>نافذة التطبيق</th>
+                    <th>الفئة</th>
+                    <th>وقت البدء</th>
+                    <th>المدة</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.RecentSessions != null && Model.RecentSessions.Any())
+                {
+                    foreach (var session in Model.RecentSessions)
+                    {
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    @if (!string.IsNullOrEmpty(session.AppIcon))
+                                    {
+                                        <img src="@session.AppIcon" class="app-icon" alt="icon" />
+                                    }
+                                    else
+                                    {
+                                        <div class="app-icon" style="background-color: var(--border-color); display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa-solid fa-image text-muted"></i>
+                                        </div>
+                                    }
+                                    <span style="font-weight: 500;">@session.AppName</span>
+                                </div>
+                            </td>
+                            <td style="color: var(--text-muted); font-size: 0.9rem;">
+                                @(session.WindowTitle?.Length > 40 ? session.WindowTitle.Substring(0, 40) + "..." : session.WindowTitle)
+                            </td>
+                            <td>
+                                <span style="background-color: @(session.CategoryColor)20; color: @session.CategoryColor; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                    @session.CategoryName
+                                </span>
+                            </td>
+                            <td style="color: var(--text-muted); font-size: 0.9rem;">@session.StartTimeUTC.ToLocalTime().ToString("g")</td>
+                            <td>
+                                <span style="background-color: var(--primary); color: white; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+                                    @(TimeSpan.FromSeconds(session.DurationInSeconds).ToString(@"hh\:mm\:ss"))
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                            <i class="fa-solid fa-inbox fa-3x" style="margin-bottom: 16px; opacity: 0.5;"></i>
+                            <p>لا توجد بيانات مسجلة حتى الآن، يرجى التزامن مع التطبيق المحلي.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Productivity Chart
+        const prodCtx = document.getElementById('productivityChart').getContext('2d');
+        new Chart(prodCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['إنتاجي', 'غير إنتاجي', 'غير مصنف'],
+                datasets: [{
+                    data: [
+                        @Math.Round(Model.TotalProductiveMinutes, 1),
+                        @Math.Round(Model.TotalNonProductiveMinutes, 1),
+                        @Math.Round(Model.TotalUncategorizedMinutes, 1)
+                    ],
+                    backgroundColor: [
+                        '#10b981', // Success
+                        '#ef4444', // Danger
+                        '#9ca3af'  // Gray
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-main') }
+                    }
+                }
+            }
+        });
+
+        // Top Apps Chart
+        const topAppsCtx = document.getElementById('topAppsChart').getContext('2d');
+        new Chart(topAppsCtx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopAppsLabels)),
+                datasets: [{
+                    label: 'الدقائق المقضية',
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopAppsData)),
+                    backgroundColor: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopAppsColors)),
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: getComputedStyle(document.documentElement).getPropertyValue('--border-color') },
+                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-muted') }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-muted') }
+                    }
+                }
+            }
+        });
+
+        // Update charts text color on theme toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            setTimeout(() => {
+                const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-muted');
+                const gridColor = getComputedStyle(document.documentElement).getPropertyValue('--border-color');
+                
+                Chart.instances.forEach(chart => {
+                    if (chart.config.options.scales?.x) {
+                        chart.config.options.scales.x.ticks.color = textColor;
+                        chart.config.options.scales.y.ticks.color = textColor;
+                        chart.config.options.scales.y.grid.color = gridColor;
+                    }
+                    if (chart.config.options.plugins.legend) {
+                        chart.config.options.plugins.legend.labels.color = getComputedStyle(document.documentElement).getPropertyValue('--text-main');
+                    }
+                    chart.update();
+                });
+            }, 100);
+        });
+    </script>
+}

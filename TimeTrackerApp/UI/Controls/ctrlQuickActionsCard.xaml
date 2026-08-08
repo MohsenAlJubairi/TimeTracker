@@ -1,0 +1,88 @@
+<UserControl x:Class="TimeTrackerApp.ctrlQuickActionsCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="RootControl"
+             FontFamily="Cairo"
+             Margin="8">
+
+    <!-- تعريف الأنماط (Styles) لأزرار الإجراءات -->
+    <UserControl.Resources>
+        <Style x:Key="QuickActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+            <!-- خلفية فاتحة للأزرار -->
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="45"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <!-- مكان محتوى الأيقونة -->
+                                <ContentPresenter Content="{TemplateBinding Content}" 
+                                                  HorizontalAlignment="Center" 
+                                                  VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- إطار الكارت الرئيسي -->
+    <Border Background="{DynamicResource CardBackground}"
+            CornerRadius="20" 
+            Padding="25">
+
+        <!-- ظل خفيف للكارت الرئيسي -->
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="4" Opacity="0.10" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- صف العنوان -->
+                <RowDefinition Height="*"/>
+                <!-- صف الأزرار -->
+            </Grid.RowDefinitions>
+
+            <!-- العنوان الرئيسي -->
+            <TextBlock Text="{Binding CardTitle, ElementName=RootControl, FallbackValue='Quick Actions'}"
+                       Foreground="{DynamicResource PrimaryText}" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+            <!-- منطقة الأزرار (ستتكرر بناءً على البيانات) -->
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding ActionsSource, ElementName=RootControl}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <!-- نستخدم النمط الذي عرفناه للأزرار -->
+                        <Button Style="{StaticResource QuickActionButtonStyle}"
+                                Command="{Binding ActionCommand}"
+                                DataContext="{Binding}">
+                            <!-- لنتمكن من الوصول لـ LabelText و الأيقونة -->
+                            <Button.Content>
+                                <!-- حاوية الأيقونة - ستتغير بناءً على الـ Path -->
+                                <Viewbox Width="20" Height="20">
+                                    <Path Fill="{DynamicResource IconColor}" Data="{Binding IconPath}" />
+                                </Viewbox>
+                            </Button.Content>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </Grid>
+    </Border>
+</UserControl>

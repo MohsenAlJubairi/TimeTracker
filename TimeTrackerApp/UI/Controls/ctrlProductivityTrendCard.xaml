@@ -1,0 +1,66 @@
+<UserControl x:Class="TimeTrackerApp.ctrlProductivityTrendCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="RootControl"
+             FontFamily="Cairo"
+             Margin="8">
+
+    <Border Background="{DynamicResource CardBackground}"
+            CornerRadius="20" 
+            Padding="20">
+
+        <!-- ظل خفيف للكارت -->
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="4" Opacity="0.10" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- العنوان والنسبة -->
+                <RowDefinition Height="*"/>
+                <!-- الرسم البياني -->
+                <RowDefinition Height="Auto"/>
+                <!-- أيام الأسبوع -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. العنوان الرئيسي -->
+            <TextBlock Text="{Binding CardTitle, ElementName=RootControl, FallbackValue='Productivity Trend'}"
+                       Foreground="{DynamicResource PrimaryText}" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       Margin="5,0,0,10"/>
+
+            <!-- 2. منطقة الرسم البياني (Graph Area) -->
+            <Grid Grid.Row="1" Margin="0,10,0,5">
+                <Canvas Name="GraphCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" SizeChanged="GraphCanvas_SizeChanged">
+                    <!-- التعبئة المتدرجة تحت المنحنى (Gradient Area) -->
+                    <Polygon Name="GraphFillPolygon">
+                        <Polygon.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#4D977A" Offset="0.0"/>
+                                <GradientStop Color="#004D977A" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Polygon.Fill>
+                    </Polygon>
+
+                    <!-- الخط الخارجي للمنحنى (Stroke Line) -->
+                    <Polyline Name="GraphStrokeLine" Stroke="#4D977A" StrokeThickness="3" />
+
+                    <!-- مؤشر القيمة الحالية (النقطة المضيئة) -->
+                    <Ellipse Name="IndicatorPoint" Width="10" Height="10" Fill="#4D977A" Stroke="White" StrokeThickness="2" Visibility="Hidden"/>
+                    
+                    <!-- مربع النسبة المئوية (Tooltip) -->
+                    <Border Name="TooltipBorder" Background="{DynamicResource ChartBackground}" CornerRadius="6" Padding="8,3" Visibility="Hidden">
+                        <TextBlock Text="{Binding PercentageValue, ElementName=RootControl, FallbackValue='85%'}" 
+                                   Foreground="{DynamicResource SecondaryText}" FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                </Canvas>
+            </Grid>
+
+            <!-- 3. أيام الأسبوع أسفل الكارت -->
+            <UniformGrid Name="DaysGrid" Grid.Row="2" Columns="7" Margin="0,5,0,0">
+            </UniformGrid>
+        </Grid>
+    </Border>
+</UserControl>

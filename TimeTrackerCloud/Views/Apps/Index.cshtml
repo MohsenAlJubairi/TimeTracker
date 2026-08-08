@@ -1,0 +1,68 @@
+@model IEnumerable<TimeTrackerCloud.Controllers.AppViewModel>
+@{
+    ViewData["Title"] = "إدارة التطبيقات";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-shapes text-primary me-2"></i> التطبيقات</h2>
+    <p class="text-muted mb-0">قم بتصنيف التطبيقات غير المصنفة للحصول على إحصائيات دقيقة</p>
+</div>
+
+<div class="glass-card p-0">
+    <div class="table-responsive">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>الأيقونة</th>
+                    <th>اسم التطبيق</th>
+                    <th>الفئة</th>
+                    <th>آخر تحديث</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.IconBase64))
+                            {
+                                <img src="@item.IconBase64" class="app-icon" alt="icon" />
+                            }
+                            else
+                            {
+                                <div class="app-icon" style="background-color: var(--border-color); display: flex; align-items: center; justify-content: center;">
+                                    <i class="fa-solid fa-image text-muted"></i>
+                                </div>
+                            }
+                        </td>
+                        <td style="font-weight: 500;">@item.DisplayName</td>
+                        <td>
+                            <span style="background-color: @(item.CategoryColor)20; color: @item.CategoryColor; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                @item.CategoryName
+                            </span>
+                        </td>
+                        <td style="color: var(--text-muted); font-size: 0.9rem;">
+                            @item.UpdatedAtUTC.ToLocalTime().ToString("g")
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" style="border-radius: 8px;">
+                                <i class="fa-solid fa-tag me-1"></i> تغيير الفئة
+                            </a>
+                        </td>
+                    </tr>
+                }
+                
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                            <i class="fa-solid fa-ghost fa-3x" style="margin-bottom: 16px; opacity: 0.5;"></i>
+                            <p>لم يتم رصد أي تطبيقات حتى الآن.</p>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

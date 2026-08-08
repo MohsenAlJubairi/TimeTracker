@@ -1,0 +1,51 @@
+@model TimeTrackerCloud.Models.App
+@{
+    ViewData["Title"] = "تصنيف التطبيق";
+}
+
+<div class="mb-4">
+    <h2><i class="fa-solid fa-tag text-primary me-2"></i> تصنيف التطبيق</h2>
+    <a asp-action="Index" class="text-decoration-none text-muted"><i class="fa-solid fa-arrow-right me-1"></i> عودة للقائمة</a>
+</div>
+
+<div class="glass-card" style="max-width: 600px;">
+    <div class="d-flex align-items-center gap-3 mb-4 p-3" style="background: var(--bg-base); border-radius: 12px; border: 1px solid var(--border-color);">
+        @if (!string.IsNullOrEmpty(Model.IconBase64))
+        {
+            <img src="@Model.IconBase64" class="app-icon" alt="icon" style="width: 48px; height: 48px;" />
+        }
+        else
+        {
+            <div class="app-icon" style="width: 48px; height: 48px; background-color: var(--border-color); display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-image text-muted fa-2x"></i>
+            </div>
+        }
+        <div>
+            <h4 class="mb-0">@Model.DisplayName</h4>
+            <span class="text-muted small">ID: @Model.Id</span>
+        </div>
+    </div>
+
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+        
+        <div class="mb-4">
+            <label asp-for="CategoryId" class="form-label fw-bold">اختر الفئة المناسبة</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories" style="border-radius: 8px;">
+                <option value="">-- غير مصنف --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="mt-5 text-end">
+            <button type="submit" class="btn-modern btn-primary px-5">
+                <i class="fa-solid fa-save"></i> حفظ التغييرات
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,49 @@
+<UserControl x:Class="TimeTrackerApp.ctrlTotelTrackerTimeCard"
+                          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="RootControl"
+             FontFamily="Cairo"
+             Margin="8">
+
+    <Border Background="{Binding CardBackground, ElementName=RootControl, FallbackValue=#4D977A}"
+            CornerRadius="20" 
+            Padding="25">
+
+        <!-- ظل خفيف للكارت -->
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="4" Opacity="0.15" />
+        </Border.Effect>
+
+        <Grid>
+            <!-- النصوص الأساسية فقط بدون أي شرح جانبي -->
+            <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding TitleText, ElementName=RootControl, FallbackValue='Total Tracked Time'}"
+                           Foreground="{DynamicResource PrimaryText}" 
+                           FontSize="15" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <TextBlock Text="{Binding TimeValue, ElementName=RootControl, FallbackValue='08h 45m'}"
+                           Foreground="{DynamicResource SecondaryText}" 
+                           FontSize="38" 
+                           FontWeight="Bold"/>
+            </StackPanel>
+
+            <!-- أيقونة ساعة احترافية في الأسفل (بديل الأمواج) -->
+            <Viewbox Width="50" Height="50" 
+                     HorizontalAlignment="Right" 
+                     VerticalAlignment="Bottom" 
+                     Opacity="0.25">
+                <Path Fill="{DynamicResource IconColor}" 
+                      Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+            </Viewbox>
+
+            <!-- دائرية خلفية خفيفة تعطي لمسة دمج للأيقونة -->
+            <Ellipse Width="70" Height="70" 
+                     Fill="#1AFFFFFF" 
+                     HorizontalAlignment="Right" 
+                     VerticalAlignment="Bottom" 
+                     Margin="0,0,-10,-10" RenderTransformOrigin="0.114,0.505"/>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>LottieSharp</id>
+    <version>1.1.3</version>
+    <authors>LottieSharp</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>lottie_sharp-256.png</icon>
+    <projectUrl>https://github.com/ascora/LottieSharp</projectUrl>
+    <description>C# (WPF) port of Lottie (https://github.com/airbnb/lottie-android) based on .NET Framework 4.6.1 using sharpdx (http://sharpdx.org/)</description>
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="DotNetZip" version="1.13.7" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="10.0.3" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Desktop" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct2D1" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D11" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D9" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Mathematics" version="4.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.1">
+        <dependency id="DSoft.SharpDX.Desktop" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="DotNetZip" version="1.13.7" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Windows.Compatibility" version="3.1.1" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="10.0.3" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct2D1" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D11" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D9" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Mathematics" version="4.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net5.0-windows7.0">
+        <dependency id="DSoft.SharpDX.Desktop" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="DotNetZip" version="1.15.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Windows.Compatibility" version="5.0.0" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="10.0.3" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct2D1" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D11" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Direct3D9" version="4.2.0" exclude="Build,Analyzers" />
+        <dependency id="SharpDX.Mathematics" version="4.2.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework=".NETCoreApp3.1">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+      <group targetFramework="net5.0-windows7.0">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+    </frameworkReferences>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Net.Http" targetFramework=".NETFramework4.6.1" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

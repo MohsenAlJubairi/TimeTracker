@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{14938C96-AA3D-434D-9AEB-32FB0F06E3B9}</ProjectGuid>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TimeTrackerApp</RootNamespace>
+    <AssemblyName>TimeTrackerApp</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>ico.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Guna.UI2">
+      <HintPath>E:\__-__\Code\DSW Cores\DeskTop\fremwork\Guna UI Framework Ultimate v2.0.0.1 Lib-Master\Guna.UI2 WinForms\.net 4.0\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="System.Resources.Extensions">
+      <HintPath>C:\Users\User\.nuget\packages\system.resources.extensions\10.0.10\lib\net462\System.Resources.Extensions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2592.51" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UI\Helper classes\clsNativeMethods.cs" />
+    <Compile Include="UI\Helper classes\clsOpenChildForm.cs" />
+    <Compile Include="UI\Helper classes\clsWindowTrackerEngine.cs" />
+    <Compile Include="Core\Models.cs" />
+    <Compile Include="Core\SyncService.cs" />
+    <Compile Include="UI\Controls\ctrlProductivityTrendCard.xaml.cs">
+      <DependentUpon>ctrlProductivityTrendCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlQuickActionsCard.xaml.cs">
+      <DependentUpon>ctrlQuickActionsCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlDailyUsageStatisticsCard.xaml.cs">
+      <DependentUpon>ctrlDailyUsageStatisticsCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlCategoryBreakdownCard.xaml.cs">
+      <DependentUpon>ctrlCategoryBreakdownCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlRecentSessionsCard.xaml.cs">
+      <DependentUpon>ctrlRecentSessionsCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlTopAppCard.xaml.cs">
+      <DependentUpon>ctrlTopAppCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlTotelTrackerTimeCard.xaml.cs">
+      <DependentUpon>ctrlTotelTrackerTimeCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlCategoriesList.xaml.cs">
+      <DependentUpon>ctrlCategoriesList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlAppsList.xaml.cs">
+      <DependentUpon>ctrlAppsList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Windows\wndSplash.xaml.cs">
+      <DependentUpon>wndSplash.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlConfiguration.xaml.cs">
+      <DependentUpon>ctrlConfiguration.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\wndCategoryEdit.xaml.cs">
+      <DependentUpon>wndCategoryEdit.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\wndAppCategorySelect.xaml.cs">
+      <DependentUpon>wndAppCategorySelect.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlIgnoredProcessesList.xaml.cs">
+      <DependentUpon>ctrlIgnoredProcessesList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\ctrlTrackedProcessesList.xaml.cs">
+      <DependentUpon>ctrlTrackedProcessesList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Controls\wndIgnoredProcessEdit.xaml.cs">
+      <DependentUpon>wndIgnoredProcessEdit.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Helper classes\ThemeManager.cs" />
+    <Compile Include="Data\DbConnection.cs" />
+    <Compile Include="Data\Repositories\AppsRepo.cs" />
+    <Compile Include="Data\Repositories\CategoriesRepo.cs" />
+    <Compile Include="Data\Repositories\IgnoredProcessesRepo.cs" />
+    <Compile Include="Data\Repositories\SessionsRepo.cs" />
+    <Compile Include="Data\Repositories\SettingsRepo.cs" />
+    <Compile Include="Data\Repositories\TrackedProcessesRepo.cs" />
+    <Compile Include="UI\Forms\frmDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\frmDashboard.Designer.cs">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\frmCategoriesAndApps.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\frmCategoriesAndApps.Designer.cs">
+      <DependentUpon>frmCategoriesAndApps.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\frmConfiguration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\frmConfiguration.Designer.cs">
+      <DependentUpon>frmConfiguration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Forms\frmProcessesManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\frmProcessesManagement.Designer.cs">
+      <DependentUpon>frmProcessesManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="UI\Forms\frmDashboard.resx">
+      <DependentUpon>frmDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="UI\Controls\ctrlProductivityTrendCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlCategoriesList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlConfiguration.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlAppsList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlQuickActionsCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\wndCategoryEdit.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\wndAppCategorySelect.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlIgnoredProcessesList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlTrackedProcessesList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\wndIgnoredProcessEdit.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlTopAppCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlTotelTrackerTimeCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlDailyUsageStatisticsCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Themes\LightTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Themes\DarkTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlCategoryBreakdownCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Windows\wndSplash.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UI\Controls\ctrlRecentSessionsCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="ico.ico" />
+    <Content Include="UI\Assets\splash.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Assets\splash.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Assets\lottie.min.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="UI\Assets\lottie-player.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

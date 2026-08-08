@@ -1,0 +1,64 @@
+<UserControl x:Class="TimeTrackerApp.ctrlTopAppCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="RootControl"
+             FontFamily="Cairo"
+             Margin="8">
+
+    <!-- أبعاد الكارت معدلة لتناسب الشكل المربع تقريباً -->
+    <Border Background="{DynamicResource CardBackground}"
+            CornerRadius="20" 
+            Padding="20">
+
+        <!-- ظل خفيف للكارت الرئيسي -->
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="4" Opacity="0.10" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- العنوان -->
+                <RowDefinition Height="*"/>
+                <!-- الأيقونة -->
+                <RowDefinition Height="Auto"/>
+                <!-- الوقت -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. العنوان الرئيسي -->
+            <TextBlock Text="{Binding CardTitle, ElementName=RootControl, FallbackValue='Top App'}"
+                       Foreground="{DynamicResource PrimaryText}" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Left"/>
+
+            <!-- 2. أيقونة التطبيق (موضوعة داخل إطار ذو حواف دائرية وظل خاص بها) -->
+            <Border Grid.Row="1" 
+                    Width="53" Height="53" 
+                    Background="{DynamicResource CardBackground}" 
+                    CornerRadius="15" 
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Top" Margin="5,5,0,0" Grid.RowSpan="2">
+
+                <!-- ظل خاص بأيقونة التطبيق لإبرازها -->
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Opacity="0.15" />
+                </Border.Effect>
+
+                <!-- مصدر الصورة ديناميكي ليتم تغييره من الكود -->
+                <Image Source="{Binding AppIconSource, ElementName=RootControl}" 
+                       Stretch="Uniform" 
+                       Margin="12"/>
+                <!-- مارجن داخلي لتبتعد الأيقونة عن حواف الإطار -->
+            </Border>
+
+            <!-- 3. وقت الاستخدام -->
+            <TextBlock Grid.Row="2" 
+                       Text="{Binding TimeValue, ElementName=RootControl, FallbackValue='3h 12m'}"
+                       Foreground="{DynamicResource PrimaryText}" 
+                       FontSize="30" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Left"/>
+        </Grid>
+    </Border>
+</UserControl>

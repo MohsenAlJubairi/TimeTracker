@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TimeTrackerApp/TimeTrackerApp.csproj" Id="14938c96-aa3d-434d-9aeb-32fb0f06e3b9" />
+  <Project Path="TimeTrackerCloud/TimeTrackerCloud.csproj" />
+</Solution>

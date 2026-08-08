@@ -1,0 +1,92 @@
+<UserControl x:Class="TimeTrackerApp.ctrlTrackedProcessesList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Name="RootControl"
+             FontFamily="Cairo"
+             Margin="15">
+
+    <Border CornerRadius="24" Padding="25" Background="{DynamicResource WindowBackground}">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="Tracked Processes" Foreground="{DynamicResource PrimaryText}" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Processes linked to applications" Foreground="{DynamicResource SecondaryText}" FontSize="13" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- App Selection -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                <TextBlock Text="Select Application:" FontSize="13" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,8"/>
+                <ComboBox x:Name="cmbApps" DisplayMemberPath="AppName" SelectedValuePath="AppId" SelectionChanged="cmbApps_SelectionChanged"
+                          FontSize="14" Padding="10" Background="{DynamicResource InputBackground}" Foreground="{DynamicResource PrimaryText}" BorderThickness="0" Cursor="Hand">
+                </ComboBox>
+            </StackPanel>
+
+            <!-- List Header -->
+            <Border Grid.Row="2" Background="{DynamicResource BorderColor}" CornerRadius="12" Padding="15,10" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="PROCESS NAME" Foreground="#A0A0A5" FontSize="12" FontWeight="Bold" />
+                    <TextBlock Grid.Column="1" Text="ACTIONS" Foreground="#A0A0A5" FontSize="12" FontWeight="Bold" Margin="0,0,20,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Modern List -->
+            <ListView Grid.Row="3" ItemsSource="{Binding TrackedProcesses, ElementName=RootControl}" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Margin" Value="0,0,0,10"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListViewItem">
+                                    <ContentPresenter/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border x:Name="ItemBorder" CornerRadius="16" Background="{DynamicResource CardBackground}" Padding="15,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Process Name -->
+                                <TextBlock Grid.Column="0" Text="{Binding ProcessName}" Foreground="{DynamicResource PrimaryText}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+
+                                <!-- Ignore Action -->
+                                <Button Grid.Column="1" Cursor="Hand" Click="btnIgnoreProcess_Click" Tag="{Binding}" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,10,0" ToolTip="Move to Ignore List">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{DynamicResource WarningBackground}" CornerRadius="8" Padding="12,6">
+                                                <TextBlock Text="Ignore" Foreground="{DynamicResource WarningForeground}" FontSize="13" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </Border>
+</UserControl>
