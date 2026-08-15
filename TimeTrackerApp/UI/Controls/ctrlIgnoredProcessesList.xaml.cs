@@ -32,10 +32,9 @@ namespace TimeTrackerApp
             _repo = new IgnoredProcessesRepo();
             
             RefreshRequested = LoadData;
-            LoadData();
         }
 
-        private void LoadData()
+        public void LoadData()
         {
             IgnoredProcesses.Clear();
             var dbProcesses = _repo.GetAll();

@@ -32,6 +32,31 @@ namespace TimeTrackerApp
             // إعداد الوضع الليلي
             ApplyTheme(ThemeManager.IsDarkMode);
             ThemeManager.ThemeChanged += ApplyTheme;
+
+            // الاشتراك بتحديثات البيانات من المحرك
+            clsWindowTrackerEngine.OnDataUpdated += Tracker_OnDataUpdated;
+        }
+
+        private void Tracker_OnDataUpdated()
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(Tracker_OnDataUpdated));
+                return;
+            }
+
+            if (clsOpenChiledForm.activeForm is frmDashboard dashboard)
+            {
+                dashboard.RefreshData();
+            }
+            else if (clsOpenChiledForm.activeForm is frmCategoriesAndApps frmCats)
+            {
+                frmCats.RefreshData();
+            }
+            else if (clsOpenChiledForm.activeForm is frmProcessesManagement frmProcs)
+            {
+                frmProcs.RefreshData();
+            }
         }
 
         private void ApplyTheme(bool isDark)

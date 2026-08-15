@@ -27,7 +27,18 @@ namespace TimeTrackerApp
 
         private void frmCategoriesAndApps_Load(object sender, EventArgs e)
         {
-            // سيتم ربط البيانات الحقيقية من قاعدة البيانات هنا في المرحلة القادمة
+            RefreshData();
+        }
+
+        public void RefreshData()
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(RefreshData));
+                return;
+            }
+            ctrlCategoriesList1.LoadData();
+            ctrlAppsList1.LoadData();
         }
     }
 }

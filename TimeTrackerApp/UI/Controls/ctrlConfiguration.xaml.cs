@@ -19,10 +19,9 @@ namespace TimeTrackerApp
 
             this.LinkTheme();
             _repo = new SettingsRepo();
-            LoadSettings();
         }
 
-        private void LoadSettings()
+        public void LoadSettings()
         {
             try
             {

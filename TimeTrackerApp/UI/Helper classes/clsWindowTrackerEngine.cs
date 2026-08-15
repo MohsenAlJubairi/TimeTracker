@@ -14,6 +14,7 @@ namespace TimeTrackerApp
         private readonly IgnoredProcessesRepo _ignoredRepo;
 
         public event Action<string, string> OnNotification;
+        public static event Action OnDataUpdated;
         private System.Threading.Timer _notificationTimer;
         private bool _hasNotifiedCurrentSession = false;
 
@@ -290,6 +291,9 @@ namespace TimeTrackerApp
 
             // 5. إرسال جميع البيانات للداتا بيز
             _sessionsRepo.Insert(session);
+
+            // 6. Notify UI to refresh
+            OnDataUpdated?.Invoke();
         }
 
         public void Dispose()

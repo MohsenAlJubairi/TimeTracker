@@ -144,18 +144,17 @@ namespace TimeTrackerApp
                     var mainForm = Application.OpenForms.OfType<MainForm>().FirstOrDefault();
                     if (mainForm != null) 
                     {
-                        mainForm.ShowNotification("Sync Started", "Syncing data to cloud...");
                         try 
                         {
                             bool success = await new TimeTrackerApp.Core.SyncService().PerformSyncAsync();
                             if (success)
-                                mainForm.ShowNotification("Sync Successful", "Data synced to cloud successfully.");
+                                mainForm.ShowNotification("نجاح التزامن", "تم رفع البيانات الجديدة إلى السحابة بنجاح!");
                             else
-                                mainForm.ShowNotification("Sync Failed", "No data to sync or sync failed.");
+                                mainForm.ShowNotification("حالة التزامن", "لا توجد بيانات جديدة لرفعها، أو فشلت العملية.");
                         } 
                         catch (Exception ex)
                         {
-                            mainForm.ShowNotification("Sync Error", "An error occurred during sync: " + ex.Message);
+                            mainForm.ShowNotification("خطأ في الاتصال", "تعذر الاتصال بالسحابة: " + ex.Message);
                         }
                     }
                 })

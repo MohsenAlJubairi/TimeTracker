@@ -31,10 +31,9 @@ namespace TimeTrackerApp
             Categories = new ObservableCollection<CategoryItemView>();
             _repo = new CategoriesRepo();
             
-            LoadData();
         }
 
-        private void LoadData()
+        public void LoadData()
         {
             Categories.Clear();
             var dbCategories = _repo.GetAll();

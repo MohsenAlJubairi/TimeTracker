@@ -35,10 +35,9 @@ namespace TimeTrackerApp
             _appsRepo = new AppsRepo();
             _categoriesRepo = new CategoriesRepo();
             
-            LoadData();
         }
 
-        private void LoadData()
+        public void LoadData()
         {
             _allApps.Clear();
             var dbApps = _appsRepo.GetAllWithCategories();

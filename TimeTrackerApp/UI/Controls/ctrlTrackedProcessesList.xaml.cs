@@ -43,10 +43,9 @@ namespace TimeTrackerApp
                 }
             };
 
-            LoadApps();
         }
 
-        private void LoadApps()
+        public void LoadApps()
         {
             var apps = _appsRepo.GetAllWithCategories();
             cmbApps.ItemsSource = apps;

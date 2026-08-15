@@ -22,7 +22,7 @@ namespace TimeTrackerApp
 
         private void frmConfiguration_Load(object sender, EventArgs e)
         {
-            // The WPF control handles its own loading
+            ctrlConfiguration1.LoadSettings();
         }
     }
 }

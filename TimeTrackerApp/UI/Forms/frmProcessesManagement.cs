@@ -25,7 +25,18 @@ namespace TimeTrackerApp
 
         private void frmProcessesManagement_Load(object sender, EventArgs e)
         {
-            // The WPF controls handle their own loading
+            RefreshData();
+        }
+
+        public void RefreshData()
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(RefreshData));
+                return;
+            }
+            ctrlTrackedProcessesList1.LoadApps();
+            ctrlIgnoredProcessesList1.LoadData();
         }
     }
 }

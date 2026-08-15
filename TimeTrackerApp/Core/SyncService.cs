@@ -31,7 +31,7 @@ namespace TimeTrackerApp.Core
         public void StartAutoSync()
         {
             // تشغيل التزامن كل 5 دقائق
-            _syncTimer = new Timer(async (e) => await PerformSyncAsync(), null, TimeSpan.Zero, TimeSpan.FromMinutes(5));
+            _syncTimer = new Timer(async (e) => await PerformSyncAsync(), null, TimeSpan.Zero, TimeSpan.FromMinutes(10));
         }
 
         public void StopAutoSync()
