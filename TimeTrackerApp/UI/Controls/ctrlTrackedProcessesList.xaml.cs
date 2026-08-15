@@ -27,6 +27,8 @@ namespace TimeTrackerApp
         public ctrlTrackedProcessesList()
         {
             InitializeComponent();
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this)) return;
+
             this.LinkTheme();
             TrackedProcesses = new ObservableCollection<TrackedProcess>();
             _processRepo = new TrackedProcessesRepo();

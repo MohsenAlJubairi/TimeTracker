@@ -20,6 +20,10 @@ namespace TimeTrackerCloud.Models
         public List<string> TopAppsColors { get; set; } = new List<string>();
         public List<string> TopAppsIcons { get; set; } = new List<string>();
 
+        // Data for Activity Timeline (Last 7 Days)
+        public List<string> ActivityLabels { get; set; } = new List<string>();
+        public List<double> ActivityData { get; set; } = new List<double>();
+
         // Recent Sessions Table
         public List<SessionDetailedView> RecentSessions { get; set; } = new List<SessionDetailedView>();
     }

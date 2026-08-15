@@ -36,13 +36,26 @@
     </div>
 </div>
 
+<!-- Activity Timeline Chart -->
+<div class="glass-card" style="margin-bottom: 24px;">
+    <h4 style="margin-bottom: 16px;"><i class="fa-solid fa-chart-line me-2"></i> مستوى النشاط (آخر 7 أيام)</h4>
+    <div style="height: 350px;">
+        <canvas id="activityChart"></canvas>
+    </div>
+</div>
+
 <!-- Charts Section -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 24px;">
     <!-- Productivity Pie Chart -->
     <div class="glass-card">
         <h4 style="margin-bottom: 16px;"><i class="fa-solid fa-chart-pie me-2"></i> توزع الإنتاجية</h4>
-        <div style="height: 300px; display: flex; justify-content: center;">
+        <div style="height: 300px; display: flex; justify-content: center; position: relative;">
             <canvas id="productivityChart"></canvas>
+            <!-- Center Text -->
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
+                <h2 style="margin: 0; font-size: 2rem; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);">@Math.Round(Model.TotalProductiveMinutes / 60.0, 1)h</h2>
+                <span style="color: var(--text-muted); font-size: 0.8rem;">إنتاجي</span>
+            </div>
         </div>
     </div>
 
@@ -80,7 +93,7 @@
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     @if (!string.IsNullOrEmpty(session.AppIcon))
                                     {
-                                        <img src="@session.AppIcon" class="app-icon" alt="icon" />
+                                        <img src="data:image/png;base64,@session.AppIcon" class="app-icon" alt="icon" />
                                     }
                                     else
                                     {
@@ -101,7 +114,7 @@
                             </td>
                             <td style="color: var(--text-muted); font-size: 0.9rem;">@session.StartTimeUTC.ToLocalTime().ToString("g")</td>
                             <td>
-                                <span style="background-color: var(--primary); color: white; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+                                <span style="background-color: rgba(0, 242, 254, 0.1); color: var(--primary); padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(0, 242, 254, 0.2); box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.1);">
                                     @(TimeSpan.FromSeconds(session.DurationInSeconds).ToString(@"hh\:mm\:ss"))
                                 </span>
                             </td>
@@ -124,7 +137,71 @@
 
 @section Scripts {
     <script>
-        // Productivity Chart
+        Chart.defaults.color = '#8ca1b9';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        
+        // Custom Tooltip Styling for Glassmorphism
+        const customTooltip = {
+            backgroundColor: 'rgba(10, 25, 47, 0.85)',
+            titleColor: '#00f2fe',
+            bodyColor: '#ffffff',
+            borderColor: 'rgba(0, 242, 254, 0.3)',
+            borderWidth: 1,
+            padding: 12,
+            cornerRadius: 8,
+            displayColors: false,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.5)'
+        };
+
+        // --- 1. Activity Timeline Chart (Line) ---
+        const actCtx = document.getElementById('activityChart').getContext('2d');
+        const gradientLine = actCtx.createLinearGradient(0, 0, 0, 400);
+        gradientLine.addColorStop(0, 'rgba(0, 242, 254, 0.6)');
+        gradientLine.addColorStop(1, 'rgba(0, 242, 254, 0.0)');
+
+        new Chart(actCtx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActivityLabels)),
+                datasets: [{
+                    label: 'إجمالي الساعات',
+                    data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActivityData)),
+                    borderColor: '#00f2fe',
+                    backgroundColor: gradientLine,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#06111f',
+                    pointBorderColor: '#00f2fe',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    fill: true,
+                    tension: 0.4 // Smooth curves
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: customTooltip
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0, 242, 254, 0.05)', drawBorder: false }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index',
+                },
+            }
+        });
+
+        // --- 2. Productivity Chart (Doughnut) ---
         const prodCtx = document.getElementById('productivityChart').getContext('2d');
         new Chart(prodCtx, {
             type: 'doughnut',
@@ -137,29 +214,41 @@
                         @Math.Round(Model.TotalUncategorizedMinutes, 1)
                     ],
                     backgroundColor: [
-                        '#10b981', // Success
-                        '#ef4444', // Danger
-                        '#9ca3af'  // Gray
+                        '#00f2fe', /* Cyan glowing */
+                        '#ef4444', /* Danger red */
+                        'rgba(255, 255, 255, 0.1)'  /* Transparent grey */
                     ],
                     borderWidth: 0,
-                    hoverOffset: 4
+                    hoverOffset: 8
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '70%',
+                cutout: '80%', /* Thinner ring */
                 plugins: {
                     legend: {
                         position: 'bottom',
-                        labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-main') }
-                    }
+                        labels: { padding: 20, usePointStyle: true, pointStyle: 'circle' }
+                    },
+                    tooltip: customTooltip
                 }
             }
         });
 
-        // Top Apps Chart
+        // --- 3. Top Apps Chart (Bar with Gradient) ---
         const topAppsCtx = document.getElementById('topAppsChart').getContext('2d');
+        
+        // Create gradients for each bar based on theme colors
+        const createGradient = (ctx, colorStart, colorEnd) => {
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, colorStart);
+            gradient.addColorStop(1, colorEnd);
+            return gradient;
+        };
+
+        const cyanGradient = createGradient(topAppsCtx, '#00f2fe', 'rgba(0, 242, 254, 0.2)');
+
         new Chart(topAppsCtx, {
             type: 'bar',
             data: {
@@ -167,48 +256,30 @@
                 datasets: [{
                     label: 'الدقائق المقضية',
                     data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopAppsData)),
-                    backgroundColor: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TopAppsColors)),
-                    borderRadius: 6
+                    backgroundColor: cyanGradient,
+                    borderColor: '#00f2fe',
+                    borderWidth: { top: 2, right: 0, bottom: 0, left: 0 },
+                    borderRadius: 6,
+                    barThickness: 30
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: customTooltip
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        grid: { color: getComputedStyle(document.documentElement).getPropertyValue('--border-color') },
-                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-muted') }
+                        grid: { color: 'rgba(0, 242, 254, 0.05)', drawBorder: false }
                     },
                     x: {
-                        grid: { display: false },
-                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-muted') }
+                        grid: { display: false, drawBorder: false }
                     }
                 }
             }
-        });
-
-        // Update charts text color on theme toggle
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            setTimeout(() => {
-                const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-muted');
-                const gridColor = getComputedStyle(document.documentElement).getPropertyValue('--border-color');
-                
-                Chart.instances.forEach(chart => {
-                    if (chart.config.options.scales?.x) {
-                        chart.config.options.scales.x.ticks.color = textColor;
-                        chart.config.options.scales.y.ticks.color = textColor;
-                        chart.config.options.scales.y.grid.color = gridColor;
-                    }
-                    if (chart.config.options.plugins.legend) {
-                        chart.config.options.plugins.legend.labels.color = getComputedStyle(document.documentElement).getPropertyValue('--text-main');
-                    }
-                    chart.update();
-                });
-            }, 100);
         });
     </script>
 }

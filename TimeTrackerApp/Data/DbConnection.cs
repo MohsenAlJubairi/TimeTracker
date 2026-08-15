@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -12,10 +12,25 @@ namespace TimeTrackerApp.Data
     public class DbConnection
     {
         private readonly string _connectionString;
-        //connectionString="Server=(LocalDB)\MSSQLLocalDB; AttachDbFilename=|DataDirectory|\TimeTrackerDB.mdf; Integrated Security=True; MultipleActiveResultSets=True;"			 providerName="System.Data.SqlClient" />
+        
+        // خاصية للتحقق إذا كان الكود يعمل بداخل مصمم Visual Studio
+        public static bool IsInDesignMode
+        {
+            get
+            {
+                return System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime ||
+                       System.Diagnostics.Process.GetCurrentProcess().ProcessName.IndexOf("devenv", StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+        }
 
         public DbConnection()
         {
+            if (IsInDesignMode)
+            {
+                _connectionString = "Design-Time-Connection";
+                return;
+            }
+
             // جلب نص الاتصال من ملف App.config بأمان
             var connStrSetting = ConfigurationManager.ConnectionStrings["TimeTrackerDB"];
             if (connStrSetting == null)
@@ -27,16 +42,16 @@ namespace TimeTrackerApp.Data
 
         // ==========================================
         // 1. دالة لجلب البيانات (SELECT)
-        // تعتمد على Func لربط البيانات القادمة من الداتا بيز بالكلاسات مباشرة وبكفاءة عالية
         // ==========================================
         public List<T> ExecuteQuery<T>(string spName, Func<SqlDataReader, T> mapToModel, SqlParameter[] parameters = null)
         {
+            if (IsInDesignMode) return new List<T>();
+
             var resultList = new List<T>();
 
             using (var connection = new SqlConnection(_connectionString))
             using (var command = new SqlCommand(spName, connection))
             {
-                // إجبار الكوماند على استخدام الإجراءات المخزنة فقط (حماية من SQL Injection)
                 command.CommandType = CommandType.StoredProcedure;
 
                 if (parameters != null)
@@ -50,7 +65,6 @@ namespace TimeTrackerApp.Data
                 {
                     while (reader.Read())
                     {
-                        // استخدام الدالة الممررة لترجمة الصف الحالي إلى الكلاس المطلوب
                         resultList.Add(mapToModel(reader));
                     }
                 }
@@ -64,6 +78,8 @@ namespace TimeTrackerApp.Data
         // ==========================================
         public int ExecuteNonQuery(string spName, SqlParameter[] parameters = null)
         {
+            if (IsInDesignMode) return 0;
+
             using (var connection = new SqlConnection(_connectionString))
             using (var command = new SqlCommand(spName, connection))
             {
@@ -76,16 +92,17 @@ namespace TimeTrackerApp.Data
 
                 connection.Open();
 
-                // ترجع عدد الصفوف التي تأثرت بالعملية
                 return command.ExecuteNonQuery();
             }
         }
 
         // ==========================================
-        // 3. دالة لجلب قيمة مفردة (مثال: COUNT أو إرجاع GUID لصف جديد)
+        // 3. دالة لجلب قيمة مفردة
         // ==========================================
         public object ExecuteScalar(string spName, SqlParameter[] parameters = null)
         {
+            if (IsInDesignMode) return null;
+
             using (var connection = new SqlConnection(_connectionString))
             using (var command = new SqlCommand(spName, connection))
             {

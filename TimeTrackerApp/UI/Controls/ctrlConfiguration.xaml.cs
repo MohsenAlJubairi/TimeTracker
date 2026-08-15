@@ -15,6 +15,8 @@ namespace TimeTrackerApp
         public ctrlConfiguration()
         {
             InitializeComponent();
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this)) return;
+
             this.LinkTheme();
             _repo = new SettingsRepo();
             LoadSettings();

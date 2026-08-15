@@ -101,9 +101,6 @@
     <Compile Include="UI\Controls\ctrlAppsList.xaml.cs">
       <DependentUpon>ctrlAppsList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UI\Windows\wndSplash.xaml.cs">
-      <DependentUpon>wndSplash.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UI\Controls\ctrlConfiguration.xaml.cs">
       <DependentUpon>ctrlConfiguration.xaml</DependentUpon>
     </Compile>
@@ -162,8 +159,17 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="UI\Forms\frmCategoriesAndApps.resx">
+      <DependentUpon>frmCategoriesAndApps.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmConfiguration.resx">
+      <DependentUpon>frmConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\frmDashboard.resx">
       <DependentUpon>frmDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Forms\frmProcessesManagement.resx">
+      <DependentUpon>frmProcessesManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -252,10 +258,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UI\Controls\ctrlCategoryBreakdownCard.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UI\Windows\wndSplash.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

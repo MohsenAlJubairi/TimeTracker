@@ -5,7 +5,7 @@
              FontFamily="Cairo"
              Margin="8">
 
-    <Border Background="{Binding CardBackground, ElementName=RootControl, FallbackValue=#4D977A}"
+    <Border Background="{DynamicResource CardBackground}"
             CornerRadius="20" 
             Padding="25">
 

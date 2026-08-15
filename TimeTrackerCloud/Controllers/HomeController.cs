@@ -1,10 +1,12 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TimeTrackerCloud.Models;
 
 namespace TimeTrackerCloud.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
     private readonly TimeTrackerDbContext _context;
@@ -68,6 +70,22 @@ public class HomeController : Controller
             vm.TopAppsData.Add(Math.Round(app.TotalMinutes, 1));
             vm.TopAppsColors.Add(string.IsNullOrEmpty(app.CategoryColor) ? "#808080" : app.CategoryColor);
             vm.TopAppsIcons.Add(app.AppIcon);
+        }
+
+        // Calculate Activity Timeline Data (Last 7 Days)
+        var sevenDaysAgo = DateTime.UtcNow.Date.AddDays(-6); // Including today
+        
+        // Group by Date in local time
+        var dailyActivity = allSessions
+            .Where(x => x.StartTime >= sevenDaysAgo)
+            .GroupBy(x => x.StartTime.ToLocalTime().Date)
+            .ToDictionary(g => g.Key, g => g.Sum(x => x.Duration) / 3600.0); // Total hours per day
+
+        for (int i = 0; i < 7; i++)
+        {
+            var date = sevenDaysAgo.AddDays(i).ToLocalTime().Date;
+            vm.ActivityLabels.Add(date.ToString("MMM dd"));
+            vm.ActivityData.Add(dailyActivity.ContainsKey(date) ? Math.Round(dailyActivity[date], 1) : 0);
         }
 
         // Recent Sessions

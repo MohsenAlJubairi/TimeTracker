@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,12 +10,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <!-- Site CSS -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
 </head>
 <body>
+    <!-- Abstract Background -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
     <!-- Mobile Header -->
     <div class="mobile-header">
         <div class="d-flex align-items-center gap-2">
-            <i class="fa-solid fa-bolt brand-logo"></i>
+            <img src="~/favicon.ico" style="width: 28px; height: 28px; filter: drop-shadow(0 0 10px rgba(0,242,254,0.5));" alt="logo" asp-append-version="true" />
             <span class="brand-logo">TimeTracker</span>
         </div>
         <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -23,14 +28,14 @@
         </button>
     </div>
 
-    <!-- Sidebar Overlay -->
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
     <div class="app-container">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <i class="fa-solid fa-bolt brand-logo"></i>
+                <img src="~/favicon.ico" style="width: 32px; height: 32px; filter: drop-shadow(0 0 10px rgba(0,242,254,0.5));" alt="logo" asp-append-version="true" />
                 <span class="brand-logo">TimeTracker</span>
             </div>
             
@@ -55,10 +60,16 @@
                 </li>
             </ul>
 
-            <div style="margin-top: auto; padding: 16px;">
-                <button class="theme-toggle" id="themeToggle" title="تبديل المظهر">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+            <div style="margin-top: auto; padding: 24px;">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn-logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            <span>تسجيل الخروج</span>
+                        </button>
+                    </form>
+                }
             </div>
         </aside>
 
@@ -71,29 +82,6 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Dark Mode Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const icon = themeToggle?.querySelector('i');
-        
-        // Load preference
-        if (localStorage.getItem('theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            if(icon) icon.classList.replace('fa-moon', 'fa-sun');
-        }
-
-        themeToggle?.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            if (currentTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-                if(icon) icon.classList.replace('fa-sun', 'fa-moon');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                if(icon) icon.classList.replace('fa-moon', 'fa-sun');
-            }
-        });
-
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const sidebar = document.getElementById('sidebar');

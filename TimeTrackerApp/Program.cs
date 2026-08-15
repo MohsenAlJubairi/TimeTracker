@@ -69,22 +69,6 @@ namespace TimeTrackerApp
                 }
                 else
                 {
-                    // تأكد من تهيئة WPF
-                    if (System.Windows.Application.Current == null)
-                    {
-                        new System.Windows.Application() { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
-                    }
-                    else
-                    {
-                        System.Windows.Application.Current.ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown;
-                    }
-                    
-                    var splash = new UI.Windows.wndSplash();
-                    splash.SplashFinished += (s, e) => {
-                        // أغلقت النافذة تلقائياً
-                    };
-                    splash.ShowDialog();
-
                     Application.Run(mainForm);
                 }
             }

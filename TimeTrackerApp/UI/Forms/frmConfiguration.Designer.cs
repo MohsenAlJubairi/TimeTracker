@@ -36,11 +36,13 @@ namespace TimeTrackerApp
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(600, 500);
             this.Controls.Add(this.elementHost1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmConfiguration";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Settings";
             this.Load += new System.EventHandler(this.frmConfiguration_Load);
             this.ResumeLayout(false);
+
         }
 
         private System.Windows.Forms.Integration.ElementHost elementHost1;

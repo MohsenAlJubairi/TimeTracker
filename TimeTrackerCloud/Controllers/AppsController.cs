@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -8,6 +9,7 @@ using TimeTrackerCloud.Models;
 
 namespace TimeTrackerCloud.Controllers
 {
+    [Authorize]
     public class AppsController : Controller
     {
         private readonly TimeTrackerDbContext _context;
@@ -37,53 +39,6 @@ namespace TimeTrackerCloud.Controllers
             return View(apps);
         }
 
-        // GET: Apps/Edit/5
-        public async Task<IActionResult> Edit(Guid? id)
-        {
-            if (id == null) return NotFound();
-
-            var app = await _context.Apps.FindAsync(id);
-            if (app == null) return NotFound();
-
-            var categories = await _context.Categories.ToListAsync();
-            ViewBag.Categories = new SelectList(categories, "Id", "CategoryName", app.CategoryId);
-
-            return View(app);
-        }
-
-        // POST: Apps/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, [Bind("Id,CategoryId")] App updatedApp)
-        {
-            if (id != updatedApp.Id) return NotFound();
-
-            var app = await _context.Apps.FindAsync(id);
-            if (app == null) return NotFound();
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    app.CategoryId = updatedApp.CategoryId;
-                    app.UpdatedAtUTC = DateTime.UtcNow; // Important for Sync Pull
-                    _context.Update(app);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!AppExists(app.Id)) return NotFound();
-                    else throw;
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(app);
-        }
-
-        private bool AppExists(Guid id)
-        {
-            return _context.Apps.Any(e => e.Id == id);
-        }
     }
 
     public class AppViewModel

@@ -27,6 +27,8 @@ namespace TimeTrackerApp
         public ctrlAppsList()
         {
             InitializeComponent();
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this)) return;
+            
             this.LinkTheme();
             Apps = new ObservableCollection<AppItemView>();
             _allApps = new List<AppItemView>();

@@ -25,6 +25,8 @@ namespace TimeTrackerApp
         public ctrlIgnoredProcessesList()
         {
             InitializeComponent();
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this)) return;
+
             this.LinkTheme();
             IgnoredProcesses = new ObservableCollection<IgnoredProcess>();
             _repo = new IgnoredProcessesRepo();

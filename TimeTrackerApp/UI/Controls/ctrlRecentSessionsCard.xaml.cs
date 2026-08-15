@@ -31,6 +31,7 @@ namespace TimeTrackerApp
         public string AppName { get; set; }
         public string SessionTitle { get; set; }
         public string DurationText { get; set; }
+        public string SecondsText { get; set; }
         public string TimeText { get; set; }
     }
 }

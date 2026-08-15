@@ -15,6 +15,8 @@ namespace TimeTrackerApp
         public MainForm()
         {
             InitializeComponent();
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+
             btnDashBoard_Click(new object(), new EventArgs());
 
             // إعداد System Tray
@@ -36,6 +38,7 @@ namespace TimeTrackerApp
         {
             this.BackColor = isDark ? System.Drawing.Color.Black : System.Drawing.Color.FromArgb(250, 250, 252);
             panCenter.BackColor = this.BackColor;
+            lbTitle.ForeColor = isDark ? System.Drawing.Color.White : System.Drawing.Color.Black;
            // panNav.BackColor = isDark ? System.Drawing.Color.FromArgb(18, 18, 18) : System.Drawing.Color.White;
         }
 

@@ -18,6 +18,8 @@ namespace TimeTrackerApp
         public frmDashboard()
         {
             InitializeComponent();
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+
             _sessionsRepo = new SessionsRepo();
             
             // إعداد الوضع الليلي
@@ -79,7 +81,6 @@ namespace TimeTrackerApp
             var tsTotal = TimeSpan.FromSeconds(totalSecondsToday);
             ctrlTotelTrackerTimeCard1.TitleText = "Total Tracked Time";
             ctrlTotelTrackerTimeCard1.TimeValue = tsTotal.TotalHours >= 1 ? $"{(int)tsTotal.TotalHours}h {tsTotal.Minutes}m" : $"{tsTotal.Minutes}m {tsTotal.Seconds}s";
-            ctrlTotelTrackerTimeCard1.CardBackground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4D977A"));
 
             // =========================================
             // 2. كارت الإنتاجية لآخر 7 أيام (ctrlProductivityTrendCard1)
@@ -133,20 +134,31 @@ namespace TimeTrackerApp
                 })
             });
 
-            // زر الفئات
+            // زر المزامنة السحابية (Sync to Cloud)
             actionsData.Add(new QuickActionItem
             {
-                LabelText = "Categories",
-                IconPath = "M11,13.5V21.5H3V13.5H11M12,2L17.5,11H6.5L12,2M17.5,13C20,13 22,15 22,17.5C22,20 20,22 17.5,22C15,22 13,20 13,17.5C13,15 15,13 17.5,13Z",
-                ActionCommand = new ActionCommand(() => MessageBox.Show("فتح الفئات"))
-            });
-
-            // زر الإعدادات
-            actionsData.Add(new QuickActionItem
-            {
-                LabelText = "Settings",
-                IconPath = "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.35 19.43,11.03L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.97 19.05,5.05L16.56,6.05C16.04,5.65 15.48,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.52,5.32 7.96,5.65 7.44,6.05L4.95,5.05C4.73,4.97 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11.03C4.53,11.35 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.95C7.96,18.35 8.52,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.48,18.68 16.04,18.35 16.56,17.95L19.05,18.93C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z",
-                ActionCommand = new ActionCommand(() => MessageBox.Show("فتح الإعدادات"))
+                LabelText = "Sync Data",
+                IconPath = "M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14C0 17.31 2.69 20 6 20H19C21.76 20 24 17.76 24 15C24 12.36 21.95 10.22 19.35 10.04Z", // Cloud icon
+                ActionCommand = new ActionCommand(async () => 
+                {
+                    var mainForm = Application.OpenForms.OfType<MainForm>().FirstOrDefault();
+                    if (mainForm != null) 
+                    {
+                        mainForm.ShowNotification("Sync Started", "Syncing data to cloud...");
+                        try 
+                        {
+                            bool success = await new TimeTrackerApp.Core.SyncService().PerformSyncAsync();
+                            if (success)
+                                mainForm.ShowNotification("Sync Successful", "Data synced to cloud successfully.");
+                            else
+                                mainForm.ShowNotification("Sync Failed", "No data to sync or sync failed.");
+                        } 
+                        catch (Exception ex)
+                        {
+                            mainForm.ShowNotification("Sync Error", "An error occurred during sync: " + ex.Message);
+                        }
+                    }
+                })
             });
 
             // إسناد البيانات للكارت
@@ -284,6 +296,7 @@ namespace TimeTrackerApp
                     AppName = app.AppName,
                     SessionTitle = $"{app.LastActive:hh:mm tt}", // Last active time
                     DurationText = ts.TotalHours >= 1 ? $"{(int)ts.TotalHours}h {ts.Minutes}m" : $"{ts.Minutes}m",
+                    SecondsText = $"{app.TotalSeconds}s",
                     TimeText = "Today"
                 });
             }

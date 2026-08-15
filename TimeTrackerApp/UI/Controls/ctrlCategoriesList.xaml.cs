@@ -25,6 +25,8 @@ namespace TimeTrackerApp
         public ctrlCategoriesList()
         {
             InitializeComponent();
+            if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this)) return;
+
             this.LinkTheme();
             Categories = new ObservableCollection<CategoryItemView>();
             _repo = new CategoriesRepo();
